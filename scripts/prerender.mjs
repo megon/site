@@ -2,10 +2,10 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { render } from '../dist-ssr/entry-server.js'
 
 const siteUrl = 'https://megon.com.br'
-const ptTitle = 'Megon | Ferramentas internas criadas com IA, prontas para uso'
-const ptDescription = 'A Megon ajuda pequenas empresas a transformar protótipos criados com IA em ferramentas internas seguras, organizadas e fáceis de manter.'
-const enTitle = 'Megon | AI-built internal tools, ready for everyday use'
-const enDescription = 'Megon helps small companies turn AI-built prototypes into secure, organized, maintainable internal tools.'
+const ptTitle = 'Megon | IA e automação para pequenas empresas'
+const ptDescription = 'A Megon automatiza processos manuais de pequenas empresas com IA e sistemas simples: do diagnóstico ao sistema funcionando, incluindo atendimento no WhatsApp.'
+const enTitle = 'Megon | AI and automation for small businesses'
+const enDescription = 'Megon automates manual processes in small businesses with AI and simple systems: from diagnosis to a working system, including WhatsApp support.'
 
 const indexPath = new URL('../dist/index.html', import.meta.url)
 const enDir = new URL('../dist/en/', import.meta.url)
@@ -23,8 +23,8 @@ function makeEnglishHtml(html) {
     .replaceAll(ptTitle, enTitle)
     .replaceAll(ptDescription, enDescription)
     .replace(
-      'content="Megon, ferramentas internas criadas com IA, prototipo de IA para producao, ferramentas internas seguras, production launch"',
-      'content="Megon, AI-built internal tools, AI prototype to production, internal tools, safe launch"'
+      'content="Megon, automação para pequenas empresas, IA para pequenas empresas, automação de WhatsApp, atendimento com IA, planilha para sistema, sistema sob medida"',
+      'content="Megon, small business automation, AI for small businesses, WhatsApp automation, AI customer support, spreadsheet to system, custom software"'
     )
     .replace(`rel="canonical" href="${siteUrl}/"`, `rel="canonical" href="${siteUrl}/en/"`)
     .replace(`property="og:url" content="${siteUrl}/"`, `property="og:url" content="${siteUrl}/en/"`)
